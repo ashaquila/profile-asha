@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Gaya Editorial Parisian</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Proza+Libre:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palet Warna */
+            --cream: #F9F6F2;
+            --soft-pink: #F5E9E5;
+            --nude: #E8D5CC;
+            --dusty-rose: #D4B8B0;
+            --dark-brown: #4A3F35;
+            --light-gray: #E5E5E5;
+            
+            /* Tipografi */
+            --heading-font: 'Cormorant Garamond', serif;
+            --body-font: 'Proza Libre', sans-serif;
+            
+            /* Transisi */
+            --transition-slow: 700ms;
+            --transition-medium: 420ms;
+            --transition-fast: 220ms;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--body-font);
+            background-color: var(--cream);
+            color: var(--dark-brown);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Aksesibilitas untuk prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Header & Hero Section */
+        header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--cream) 100%);
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            max-width: 1200px;
+            width: 100%;
+            padding: 0 2rem;
+            gap: 3rem;
+        }
+        
+        .hero-text {
+            z-index: 2;
+            opacity: 0;
+            animation: fadeIn 600ms ease-out forwards;
+            animation-delay: 300ms;
+        }
+        
+        .hero-text h1 {
+            font-family: var(--heading-font);
+            font-size: 4.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+        
+        .hero-text .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            font-style: italic;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .hero-text .tagline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 2px;
+            width: 1rem;
+            background-color: var(--dusty-rose);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--nude);
+            color: var(--dark-brown);
+            text-decoration: none;
+            transition: all var(--transition-fast) ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--dusty-rose);
+            transform: translateY(-3px);
+        }
+        
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .profile-photo {
+            width: 350px;
+            height: 450px;
+            object-fit: cover;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            animation: clipReveal var(--transition-slow) ease-out forwards;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 8px solid white;
+        }
+        
+        @keyframes clipReveal {
+            0% {
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+            }
+            100% {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: var(--heading-font);
+            font-size: 2.5rem;
+            font-weight: 500;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--dusty-rose);
+        }
+        
+        /* Biodata Section */
+        .biodata-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            position: relative;
+        }
+        
+        .biodata-grid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 100%;
+            width: 1px;
+            background-color: var(--light-gray);
+        }
+        
+        .biodata-item {
+            padding: 1.5rem;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all var(--transition-medium) ease;
+        }
+        
+        .biodata-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .biodata-item h3 {
+            font-family: var(--heading-font);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .biodata-item h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 1px;
+            background-color: var(--dusty-rose);
+        }
+        
+        /* Hobi Section */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        
+        .hobby-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: all var(--transition-fast) ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .hobby-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hobby-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hobby-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 2s infinite alternate;
+        }
+        
+        @keyframes bounce {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .hobby-card h3 {
+            font-family: var(--heading-font);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* CV Section */
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+        
+        .cv-left {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .cv-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all var(--transition-medium) ease;
+        }
+        
+        .cv-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .cv-section h3 {
+            font-family: var(--heading-font);
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .cv-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .cv-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .cv-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cv-item .date {
+            font-style: italic;
+            color: var(--dusty-rose);
+            margin-bottom: 0.5rem;
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .skill-pill {
+            background-color: var(--soft-pink);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all var(--transition-fast) ease;
+        }
+        
+        .skill-pill:hover {
+            background-color: var(--nude);
+            transform: translateY(-3px);
+        }
+        
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .portfolio-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all var(--transition-fast) ease;
+            opacity: 0;
+            transform: translateY(20px);
+            position: relative;
+        }
+        
+        .portfolio-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .portfolio-image {
+            width: 100%;
+            height: 200px;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-brown);
+            font-style: italic;
+        }
+        
+        .portfolio-content {
+            padding: 1.5rem;
+        }
+        
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .portfolio-tag {
+            background-color: var(--soft-pink);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        
+        /* Video Section */
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all var(--transition-medium) ease;
+        }
+        
+        .video-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .video-frame {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .video-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .control-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--nude);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast) ease;
+        }
+        
+        .control-btn:hover {
+            background-color: var(--dusty-rose);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-brown);
+            color: var(--cream);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .footer-social a {
+            color: var(--cream);
+            text-decoration: none;
+            transition: all var(--transition-fast) ease;
+        }
+        
+        .footer-social a:hover {
+            color: var(--nude);
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Background Pattern */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(245, 233, 229, 0.2) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(232, 213, 204, 0.2) 0%, transparent 20%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hobbies-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+            
+            .biodata-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .biodata-grid::before {
+                display: none;
+            }
+            
+            .cv-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-frame {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            section {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Pattern -->
+    <div class="bg-pattern"></div>
+    
+    <!-- Header / Hero Section -->
+    <header>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Shaquila L</h1>
+                <p class="tagline">Student and Learner</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/shazsyaa?igsh=MWJmc2NqOWRrd3h0MQ==" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="LinkedIn">LI</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="foto.jpg" alt="Foto Profil" class="profile-photo">
+            </div>
+        </div>
+    </header>
+    
+    <!-- Biodata Section -->
+    <section id="biodata">
+        <h2 class="section-title">Biodata</h2>
+        <div class="biodata-grid">
+            <div class="biodata-item">
+                <h3>Personal Details</h3>
+                <p><strong>Nama:</strong> Shaquila Lubis</p>
+                <p><strong>NIM:</strong> F3401241101</p>
+                <p><strong>Asal:</strong> Jakarta, Indonesia</p>
+            </div>
+            <div class="biodata-item">
+                <h3>About Me</h3>
+                <p>A dedicated student with strong communication skills and experience as an event MC. I enjoy reading and exploring various forms of literature, which helps me develop broad insights and creative thinking. I am enthusiastic, responsible, and always eager to learn new things.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Hobi Section -->
+    <section id="hobi">
+        <h2 class="section-title">Interest</h2>
+        <div class="hobbies-grid">
+            <div class="hobby-card">
+                <div class="hobby-icon">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 12H52V52H12V12Z" stroke="#D4B8B0" stroke-width="2"/>
+                        <path d="M20 20H44V44H20V20Z" fill="#F5E9E5"/>
+                        <path d="M28 28H36V36H28V28Z" fill="#E8D5CC"/>
+                        <path d="M16 16L24 24" stroke="#D4B8B0" stroke-width="2"/>
+                        <path d="M40 40L48 48" stroke="#D4B8B0" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3>Reading</h3>
+                <p>leaning toward literature that’s structured, reflective, and grounded in sharp reasoning.</p>
+            </div>
+            <div class="hobby-card">
+                <div class="hobby-icon">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 16H48V48H16V16Z" stroke="#D4B8B0" stroke-width="2"/>
+                        <path d="M20 20H44V44H20V20Z" fill="#F5E9E5"/>
+                        <path d="M24 24V40" stroke="#E8D5CC" stroke-width="2"/>
+                        <path d="M32 24V40" stroke="#E8D5CC" stroke-width="2"/>
+                        <path d="M40 24V40" stroke="#E8D5CC" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3>Journaling</h3>
+                <p>keeping organized written records of ideas, tasks, and personal notes.</p>
+            </div>
+            <div class="hobby-card">
+                <div class="hobby-icon">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 12L40 24L56 28L48 40L50 56L32 48L14 56L16 40L8 28L24 24L32 12Z" fill="#F5E9E5" stroke="#D4B8B0" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3>Community Activities</h3>
+                <p>Contributing to community-based projects</p>
+            </div>
+            <div class="hobby-card">
+                <div class="hobby-icon">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 24H48V48H16V24Z" fill="#F5E9E5" stroke="#D4B8B0" stroke-width="2"/>
+                        <path d="M24 16H40V24H24V16Z" fill="#E8D5CC" stroke="#D4B8B0" stroke-width="2"/>
+                        <path d="M20 32H44" stroke="#D4B8B0" stroke-width="2"/>
+                        <path d="M20 40H44" stroke="#D4B8B0" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3>Gardening</h3>
+                <p>Reflects commitment, patience, and nurturing skills.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CV Section -->
+    <section id="cv">
+        <h2 class="section-title">Curriculum Vitae</h2>
+        <div class="cv-grid">
+            <div class="cv-left">
+                <div class="cv-section">
+                    <h3>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 14L8 10H16L12 14Z" fill="#D4B8B0"/>
+                            <path d="M4 4H20V20H4V4Z" stroke="#D4B8B0" stroke-width="2"/>
+                        </svg>
+                        Education
+                    </h3>
+                    <div class="cv-item">
+                        <h4>SMA Negeri 10</h4>
+                        <p class="date">2021 - 2024</p>
+                        <p>Tangerang, Indonesia</p>
+                    </div>
+                    <div class="cv-item">
+                        <h4>IPB University</h4>
+                        <p class="date">2024 - Present</p>
+                        <p>Bogor, Indonesia</p>
+                    </div>
+                </div>
+                <div class="cv-section">
+                    <h3>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 6H16V10H8V6Z" fill="#D4B8B0"/>
+                            <path d="M6 14H18V18H6V14Z" fill="#E8D5CC"/>
+                            <path d="M4 4H20V20H4V4Z" stroke="#D4B8B0" stroke-width="2"/>
+                        </svg>
+                        Experience
+                    </h3>
+                    <div class="cv-item">
+                        <h4>Ketua OSIS</h4>
+                        <p class="date">2023</p>
+                        <p>SMA Negeri 10</p>
+                    </div>
+                    <div class="cv-item">
+                        <h4>Sekretaris Umum</h4>
+                        <p class="date">2024</p>
+                        <p>PPKO IMAJATOS IPB</p>
+                    </div>
+                </div>
+            </div>
+            <div class="cv-section">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 6L14 10L18 10L15 13L16 17L12 15L8 17L9 13L6 10L10 10L12 6Z" fill="#D4B8B0"/>
+                    </svg>
+                    Skills
+                </h3>
+                <div class="skills-container">
+                    <span class="skill-pill">Leadership</span>
+                    <span class="skill-pill">Public Speaking</span>
+                    <span class="skill-pill">Team Management</span>
+                    <span class="skill-pill">Event Planning & Coordination</span>
+                    <span class="skill-pill">Hosting Events</span>
+                    <span class="skill-pill">Audience Engagement</span>
+                    <span class="skill-pill">Event Assisting</span>
+                    <span class="skill-pill">Adaptability</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <h2 class="section-title">Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-card">
+                <div class="portfolio-image">
+    <img src="portfolio1.jpg" alt="Editorial Design" style="width:100%; height:100%; object-fit:cover;">
+</div>
+                <div class="portfolio-content">
+                    <h3>Master of Ceremony</h3>
+                    <p>Menjadi Master of Ceremony pada acara Diskoria PASMA 2025 yang diselenggarakan di Graha Widya Wisuda IPB, dengan audiens lebih dari 800 peserta.</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Public Communication</span>
+                        <span class="portfolio-tag">Stage Presence</span>
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-card">
+               <div class="portfolio-image">
+    <img src="portfolio2.jpg" alt="Brand Identity" style="width:100%; height:100%; object-fit:cover;">
+</div>
+                <div class="portfolio-content">
+                    <h3>Master of Ceremony & Moderator</h3>
+                    <p>MC dan moderator pada kegiatan finalis lomba nasional FOA 2025 yang diselenggarakan di Auditorium AMN</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Collaboration</span>
+                        <span class="portfolio-tag">Adaptability</span>
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-card">
+               <div class="portfolio-image">
+    <img src="portfolio3.jpg" alt="Brand Identity" style="width:100%; height:100%; object-fit:cover;">
+</div>
+                <div class="portfolio-content">
+                    <h3>Master of Ceremony</h3>
+                    <p>Menjadi Master of Ceremony pada acara REDS CUP FATETA yang diselenggarakan dengan audiens lebih dari 800 peserta..</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Stage Presence</span>
+                        <span class="portfolio-tag">Articulation & Clarity</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Video Hobi Section -->
+    <section id="video">
+        <h2 class="section-title">My Interest</h2>
+        <div class="video-container">
+            <video class="video-frame" autoplay muted loop>
+                <source src="video_hobi.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-controls">
+                <div class="control-btn">▶</div>
+                <div class="control-btn">❚❚</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-social">
+                <a href="https://www.instagram.com/shazsyaa?igsh=MWJmc2NqOWRrd3h0MQ==" aria-label="Instagram">Instagram</a>
+                <a href="#" aria-label="LinkedIn">LinkedIn</a>
+                <a href="#" aria-label="Behance">Behance</a>
+            </div>
+            <p class="copyright">© 2025 Shaquila Lubis. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Intersection Observer untuk animasi scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        // Element yang akan diamati
+        const elementsToObserve = document.querySelectorAll('.biodata-item, .hobby-card, .cv-section, .portfolio-card, .video-container');
+        elementsToObserve.forEach(el => observer.observe(el));
+        
+        // Parallax effect untuk background pattern
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElement = document.querySelector('.bg-pattern');
+            const rate = scrolled * -0.5;
+            
+            parallaxElement.style.transform = `translateY(${rate}px)`;
+        });
+    </script>
+</body>
+</html>
